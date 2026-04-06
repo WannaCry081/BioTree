@@ -1,14 +1,21 @@
 "use client";
 
+import { toast } from "sonner";
+import { Copy } from "lucide-react";
+
 import { ProfileCard } from "@/components/profile-card";
 import { LinkButton } from "@/components/link-button";
+import { Iphone } from "@/components/ui/iphone";
+import { Android } from "@/components/ui/android";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsContent, TabsTrigger } from "@/components/ui/tabs";
+
 import { useProfile } from "@/hooks/use-profile";
 import { useLinks } from "@/hooks/use-links";
+
 import { SOCIAL_ICONS } from "@/constants/social-icons";
+
 import { partitionProfileLinks } from "@/lib/profile-links";
-import { Iphone } from "../ui/iphone";
-import { Tabs, TabsList, TabsContent, TabsTrigger } from "../ui/tabs";
-import { Android } from "../ui/android";
 
 export const ProfilePreview = ({ appURL }: { appURL: string }) => {
   const { data: profile, isLoading: profileLoading } = useProfile();
@@ -32,10 +39,10 @@ export const ProfilePreview = ({ appURL }: { appURL: string }) => {
         }
       >
         {profile?.background_url ? (
-          <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
+          <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
         ) : null}
 
-        <div className="relative z-10 px-4 py-8">
+        <div className="relative z-10 px-4 py-10 mt-6">
           {isLoading ? (
             <div className="flex flex-col items-center gap-4">
               <div className="h-16 w-16 animate-pulse rounded-full bg-muted" />
@@ -99,10 +106,10 @@ export const ProfilePreview = ({ appURL }: { appURL: string }) => {
                     return (
                       <div
                         key={link.id}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border bg-background"
+                        className="flex size-8 items-center justify-center rounded-full border bg-background"
                         title={link.title}
                       >
-                        <Icon className="h-4 w-4" />
+                        <Icon className="size-2.5" />
                       </div>
                     );
                   })}
@@ -118,7 +125,7 @@ export const ProfilePreview = ({ appURL }: { appURL: string }) => {
   return (
     <Tabs defaultValue="ios">
       <div className="flex flex-col gap-3 flex-1">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center justify-between gap-4">
           <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
             Preview
           </p>
@@ -142,12 +149,23 @@ export const ProfilePreview = ({ appURL }: { appURL: string }) => {
         </div>
 
         {profile?.username ? (
-          <p className="text-center text-xs text-muted-foreground">
-            {appURL}/
-            <span className="font-medium text-foreground">
-              {profile.username}
+          <Button
+            variant="link"
+            size="sm"
+            className="gap-2 text-center text-xs text-muted-foreground"
+            onClick={() => {
+              navigator.clipboard.writeText(`${appURL}/${profile.username}`);
+              toast.success("Profile URL copied to clipboard");
+            }}
+          >
+            <span>
+              {appURL}/
+              <span className="font-medium text-foreground">
+                {profile.username}
+              </span>
             </span>
-          </p>
+            <Copy className="size-3" />
+          </Button>
         ) : null}
       </div>
     </Tabs>
