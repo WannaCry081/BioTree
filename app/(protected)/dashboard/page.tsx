@@ -14,8 +14,6 @@ import { BackgroundUpload } from "@/components/dashboard/background-upload";
 import { ThemeToggle } from "@/components/dashboard/theme-toggle";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { useProfile } from "@/hooks/use-profile";
-import Link from "next/link";
-import { cn } from "@/lib/utils";
 
 export default function Page() {
   const router = useRouter();
@@ -38,23 +36,12 @@ export default function Page() {
         <div>
           <h1 className="text-2xl font-bold">Dashboard</h1>
           {profile?.username && (
-            <p className="text-sm text-muted-foreground">/{profile.username}</p>
+            <span className="text-sm text-muted-foreground">
+              /{profile.username}
+            </span>
           )}
         </div>
         <div className="flex items-center gap-2">
-          {profile?.username && (
-            <Link
-              href={`${appURL}/${profile.username}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                buttonVariants({ variant: "link" }),
-                "text-foreground",
-              )}
-            >
-              View profile
-            </Link>
-          )}
           <Button
             variant="destructive"
             disabled={isPending}
