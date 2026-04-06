@@ -26,7 +26,7 @@ export const LinkManager = () => {
   const queryClient = useQueryClient();
 
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
   );
 
   const handleDragEnd = (event: DragEndEvent) => {
@@ -40,7 +40,7 @@ export const LinkManager = () => {
     // Optimistic update
     queryClient.setQueryData<Link[]>(
       QUERY_KEYS.links,
-      reordered.map((link, i) => ({ ...link, order_index: i }))
+      reordered.map((link, i) => ({ ...link, order_index: i })),
     );
 
     reorderLinks(
@@ -51,7 +51,7 @@ export const LinkManager = () => {
           queryClient.invalidateQueries({ queryKey: QUERY_KEYS.links });
           toast.error(err.message);
         },
-      }
+      },
     );
   };
 

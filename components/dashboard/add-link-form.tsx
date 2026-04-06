@@ -53,12 +53,12 @@ export const AddLinkForm = () => {
           reset({ icon: "" });
         },
         onError: (err) => toast.error(err.message),
-      }
+      },
     );
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="link-title">Title</Label>
@@ -72,7 +72,9 @@ export const AddLinkForm = () => {
           )}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="link-category">Category <span className="text-muted-foreground">(optional)</span></Label>
+          <Label htmlFor="link-category">
+            Category <span className="text-muted-foreground">(optional)</span>
+          </Label>
           <Input
             id="link-category"
             {...register("category")}
@@ -96,7 +98,8 @@ export const AddLinkForm = () => {
 
       <div className="space-y-1.5">
         <Label htmlFor="link-image-url">
-          Thumbnail image URL <span className="text-muted-foreground">(optional)</span>
+          Thumbnail image URL{" "}
+          <span className="text-muted-foreground">(optional)</span>
         </Label>
         <Input
           id="link-image-url"
@@ -111,7 +114,10 @@ export const AddLinkForm = () => {
 
       <div className="space-y-1.5">
         <Label>
-          Social icon <span className="text-muted-foreground">(optional — makes it an icon link)</span>
+          Social icon{" "}
+          <span className="text-muted-foreground">
+            (optional — makes it an icon link)
+          </span>
         </Label>
         <div className="relative">
           <select
@@ -119,7 +125,7 @@ export const AddLinkForm = () => {
             className={cn(
               "flex h-9 w-full appearance-none rounded-md border border-input bg-transparent px-3 py-1 pr-8 text-sm shadow-xs",
               "focus:outline-none focus:ring-1 focus:ring-ring",
-              "text-foreground"
+              "text-foreground",
             )}
           >
             <option value="">None — show as button</option>
@@ -142,9 +148,11 @@ export const AddLinkForm = () => {
         )}
       </div>
 
-      <Button type="submit" disabled={isPending} className="w-full">
-        {isPending ? "Adding..." : "Add link"}
-      </Button>
+      <div className="flex justify-end">
+        <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
+          {isPending ? "Adding..." : "Add link"}
+        </Button>
+      </div>
     </form>
   );
 };

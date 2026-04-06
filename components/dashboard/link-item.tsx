@@ -45,7 +45,7 @@ export const LinkItem = ({ link }: LinkItemProps) => {
       style={style}
       className={cn(
         "flex items-center gap-2 rounded-md border bg-background p-3",
-        isDragging && "opacity-50"
+        isDragging && "opacity-50",
       )}
     >
       <button
@@ -59,7 +59,9 @@ export const LinkItem = ({ link }: LinkItemProps) => {
       </button>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          {Icon && <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />}
+          {Icon && (
+            <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+          )}
           <p className="truncate text-sm font-medium">{link.title}</p>
           {link.category && (
             <span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
