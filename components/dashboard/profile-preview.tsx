@@ -17,12 +17,7 @@ export const ProfilePreview = ({ appURL }: { appURL: string }) => {
   const isLoading = profileLoading || linksLoading;
   const { buttonGroups, iconLinks } = partitionProfileLinks(links);
 
-  const phoneDisplay = (option: "ios" | "android") => {
-    const styles = {
-      ["ios"]: {},
-      ["android"]: {},
-    };
-
+  const phoneDisplay = () => {
     return (
       <div
         className="relative min-h-full overflow-y-auto"
@@ -121,25 +116,27 @@ export const ProfilePreview = ({ appURL }: { appURL: string }) => {
   };
 
   return (
-    <Tabs defaultValue="account">
+    <Tabs defaultValue="ios">
       <div className="flex flex-col gap-3 flex-1">
-        <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground inline-flex justify-between items-center mb-4">
-          Preview
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
+            Preview
+          </p>
           <TabsList>
             <TabsTrigger value="ios">iOS</TabsTrigger>
             <TabsTrigger value="android">Android</TabsTrigger>
           </TabsList>
-        </p>
+        </div>
 
         <div className="relative">
           <TabsContent value="ios">
             <Iphone className="mx-auto" screenClassName="bg-background">
-              {phoneDisplay("ios")}
+              {phoneDisplay()}
             </Iphone>
           </TabsContent>
           <TabsContent value="android">
             <Android className="mx-auto" screenClassName="bg-background">
-              {phoneDisplay("android")}
+              {phoneDisplay()}
             </Android>
           </TabsContent>
         </div>
