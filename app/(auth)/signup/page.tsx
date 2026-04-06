@@ -82,12 +82,12 @@ export default function Page() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="name">Full Name</FieldLabel>
+                <FieldLabel htmlFor="name">Name</FieldLabel>
                 <Input
                   id="name"
                   type="text"
                   aria-invalid={fieldState.invalid}
-                  placeholder="Your full name"
+                  placeholder="Your name"
                   {...field}
                 />
                 {fieldState.error && (
