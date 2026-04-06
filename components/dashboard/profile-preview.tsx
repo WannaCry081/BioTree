@@ -7,7 +7,7 @@ import { useLinks } from "@/hooks/use-links";
 import { SOCIAL_ICONS } from "@/constants/social-icons";
 import { partitionProfileLinks } from "@/lib/profile-links";
 
-export const ProfilePreview = () => {
+export const ProfilePreview = ({ appURL }: { appURL: string }) => {
   const { data: profile, isLoading: profileLoading } = useProfile();
   const { data: links, isLoading: linksLoading } = useLinks();
 
@@ -21,7 +21,7 @@ export const ProfilePreview = () => {
       </p>
 
       {/* Phone frame */}
-      <div className="mx-auto w-full max-w-[280px] overflow-hidden rounded-[2.5rem] border-4 border-foreground/10 bg-background shadow-xl">
+      <div className="mx-auto w-full max-w-70 overflow-hidden rounded-[2.5rem] border-4 border-foreground/10 bg-background shadow-xl">
         {/* Status bar notch */}
         <div className="flex h-8 items-center justify-center bg-foreground/5">
           <div className="h-1.5 w-16 rounded-full bg-foreground/20" />
@@ -29,7 +29,7 @@ export const ProfilePreview = () => {
 
         {/* Screen content */}
         <div
-          className="relative min-h-[500px] overflow-y-auto"
+          className="relative min-h-125 overflow-y-auto"
           style={
             profile?.background_url
               ? {
@@ -52,7 +52,10 @@ export const ProfilePreview = () => {
                 <div className="h-3 w-32 animate-pulse rounded bg-muted" />
                 <div className="mt-4 w-full space-y-2">
                   {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-10 w-full animate-pulse rounded-md bg-muted" />
+                    <div
+                      key={i}
+                      className="h-10 w-full animate-pulse rounded-md bg-muted"
+                    />
                   ))}
                 </div>
               </div>
@@ -119,8 +122,10 @@ export const ProfilePreview = () => {
 
       {profile?.username && (
         <p className="text-center text-xs text-muted-foreground">
-          biotree.app/
-          <span className="font-medium text-foreground">{profile.username}</span>
+          {appURL}/
+          <span className="font-medium text-foreground">
+            {profile.username}
+          </span>
         </p>
       )}
     </div>

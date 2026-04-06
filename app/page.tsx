@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function Page() {
+  const appURL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+
   const supabase = await createClient();
   const {
     data: { user },
@@ -279,14 +281,11 @@ export default async function Page() {
             <h3 className="mb-1 font-semibold">Your URL, your brand</h3>
             <p className="text-sm text-muted-foreground">
               Claim a clean, memorable link at{" "}
-              <span className="font-mono text-foreground">
-                biotree.vercel.app/you
-              </span>{" "}
+              <span className="font-mono text-foreground">{appURL}/you</span>{" "}
               and share it everywhere.
             </p>
             <div className="absolute bottom-4 right-5 rounded-full border bg-muted px-3 py-1 font-mono text-xs text-muted-foreground opacity-60 transition-opacity group-hover:opacity-100">
-              biotree.vercel.app/
-              <span className="text-foreground">you</span>
+              {appURL}/<span className="text-foreground">you</span>
             </div>
           </div>
 

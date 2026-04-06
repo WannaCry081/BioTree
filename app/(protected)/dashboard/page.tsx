@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ProfileForm } from "@/components/dashboard/profile-form";
@@ -14,9 +14,14 @@ import { BackgroundUpload } from "@/components/dashboard/background-upload";
 import { ThemeToggle } from "@/components/dashboard/theme-toggle";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { useProfile } from "@/hooks/use-profile";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
-export default function DashboardPage() {
+export default function Page() {
   const router = useRouter();
+
+  const appURL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+
   const { data: profile } = useProfile();
   const { mutate: signOut, isPending } = useSignOut();
 
@@ -33,31 +38,31 @@ export default function DashboardPage() {
         <div>
           <h1 className="text-2xl font-bold">Dashboard</h1>
           {profile?.username && (
-            <p className="text-sm text-muted-foreground">
-              /{profile.username}
-            </p>
+            <p className="text-sm text-muted-foreground">/{profile.username}</p>
           )}
         </div>
         <div className="flex items-center gap-2">
           {profile?.username && (
-            <a
-              href={`/${profile.username}`}
+            <Link
+              href={`${appURL}/${profile.username}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+              className={cn(
+                buttonVariants({ variant: "link" }),
+                "text-foreground",
+              )}
             >
               View profile
-            </a>
+            </Link>
           )}
-          <ThemeToggle />
           <Button
-            variant="outline"
-            size="sm"
+            variant="destructive"
             disabled={isPending}
             onClick={handleSignOut}
           >
             Sign out
           </Button>
+          <ThemeToggle />
         </div>
       </div>
 
@@ -105,7 +110,7 @@ export default function DashboardPage() {
 
         {/* Live preview */}
         <div className="lg:sticky lg:top-8 lg:w-72 lg:shrink-0">
-          <ProfilePreview />
+          <ProfilePreview appURL={appURL} />
         </div>
       </div>
     </div>
