@@ -9,7 +9,7 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       {profile.avatar_url ? (
-        <div className="relative h-24 w-24 overflow-hidden rounded-full border">
+        <div className="relative size-24 overflow-hidden rounded-full border">
           <Image
             src={profile.avatar_url}
             alt={profile.name}
@@ -19,7 +19,7 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
           />
         </div>
       ) : (
-        <div className="flex h-24 w-24 items-center justify-center rounded-full border bg-muted text-2xl font-semibold text-muted-foreground">
+        <div className="flex size-24 items-center justify-center rounded-full border bg-muted text-2xl font-semibold text-muted-foreground">
           {profile.name.charAt(0).toUpperCase()}
         </div>
       )}
