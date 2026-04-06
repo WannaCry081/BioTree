@@ -14,6 +14,7 @@ export const ProfileCard = ({ profile }: ProfileCardProps) => {
             src={profile.avatar_url}
             alt={profile.name}
             fill
+            sizes="96px"
             className="object-cover"
           />
         </div>
