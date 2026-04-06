@@ -7,16 +7,12 @@ import {
   Moon,
   Share2,
   GripVertical,
-  GitBranch,
-  MessageSquare,
-  Camera,
   ArrowRight,
   TreePine,
 } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/dashboard/theme-toggle";
-import { Iphone } from "@/components/ui/iphone";
 
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/server";
@@ -32,14 +28,6 @@ export default async function Page() {
   if (user) {
     redirect("/dashboard");
   }
-
-  const showcaseLinks = ["Portfolio", "GitHub", "Design Work"];
-  const showcaseIcons = [GitBranch, MessageSquare, Camera];
-  const showcaseMetrics = [
-    { icon: Link2, label: "3 links" },
-    { icon: LayoutGrid, label: "2 groups" },
-    { icon: Share2, label: "Share-ready" },
-  ];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
