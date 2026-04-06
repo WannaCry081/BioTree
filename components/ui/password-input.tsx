@@ -10,7 +10,6 @@ import {
 
 export const PasswordInput = ({
   className,
-  type,
   ...props
 }: React.ComponentProps<"input">) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -21,10 +20,7 @@ export const PasswordInput = ({
 
   return (
     <InputGroup className={className}>
-      <InputGroupInput
-        type={showPassword ? "text" : "password"}
-        {...props}
-      ></InputGroupInput>
+      <InputGroupInput type={showPassword ? "text" : "password"} {...props} />
       <InputGroupAddon align="inline-end">
         <InputGroupButton onClick={togglePasswordVisibility}>
           {showPassword ? "Hide" : "Show"}
