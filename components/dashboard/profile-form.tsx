@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useProfile, useUpdateProfile } from "@/hooks/use-profile";
+import { Textarea } from "../ui/textarea";
 
 const profileSchema = z.object({
   name: z.string().min(1, "Name is required").max(60),
@@ -50,14 +51,21 @@ export const ProfileForm = () => {
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="bio">Bio</Label>
-        <Input id="bio" {...register("bio")} placeholder="A short bio" />
+        <Textarea
+          id="bio"
+          {...register("bio")}
+          placeholder="A short bio"
+          className="max-h-28"
+        />
         {errors.bio && (
           <p className="text-sm text-destructive">{errors.bio.message}</p>
         )}
       </div>
-      <Button type="submit" disabled={isPending}>
-        {isPending ? "Saving..." : "Save changes"}
-      </Button>
+      <div className="flex justify-end">
+        <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
+          {isPending ? "Saving..." : "Save changes"}
+        </Button>
+      </div>
     </form>
   );
 };
