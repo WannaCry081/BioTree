@@ -16,6 +16,7 @@ import {
 
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/dashboard/theme-toggle";
+import { Iphone } from "@/components/ui/iphone";
 
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/server";
@@ -31,6 +32,14 @@ export default async function Page() {
   if (user) {
     redirect("/dashboard");
   }
+
+  const showcaseLinks = ["Portfolio", "GitHub", "Design Work"];
+  const showcaseIcons = [GitBranch, MessageSquare, Camera];
+  const showcaseMetrics = [
+    { icon: Link2, label: "3 links" },
+    { icon: LayoutGrid, label: "2 groups" },
+    { icon: Share2, label: "Share-ready" },
+  ];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -85,184 +94,6 @@ export default async function Page() {
             View project in GitHub
             <ArrowRight className="h-4 w-4" />
           </Link>
-        </div>
-
-        {/* ── Device showcase: Phone | Laptop | Tablet ── */}
-        <div aria-hidden="true" className="mt-20 flex items-end justify-center">
-          <div className="relative z-20 shrink-0 -mr-8 w-[130px] overflow-hidden rounded-[2.25rem] border-[4px] border-foreground/10 bg-background shadow-2xl ring-1 ring-black/5 dark:ring-white/5">
-            <div className="flex h-7 items-center justify-center bg-foreground/5">
-              <div className="h-1.5 w-14 rounded-full bg-foreground/20" />
-            </div>
-            <div className="flex flex-col items-center gap-2 px-3 py-5">
-              <div className="flex h-13 w-13 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-base font-bold text-white shadow-md">
-                A
-              </div>
-              <div className="text-center">
-                <p className="text-[11px] font-semibold">Alex Chen</p>
-                <p className="text-[9px] text-muted-foreground">
-                  Designer &amp; dev
-                </p>
-              </div>
-              <div className="w-full space-y-1.5 pt-1">
-                {["Portfolio", "GitHub", "Design Work"].map((label) => (
-                  <div
-                    key={label}
-                    className="flex h-8 items-center justify-center rounded-md border bg-background text-[9px] font-medium"
-                  >
-                    {label}
-                  </div>
-                ))}
-              </div>
-              <div className="flex gap-1.5 pt-1">
-                {[GitBranch, MessageSquare, Camera].map((Icon, i) => (
-                  <div
-                    key={i}
-                    className="flex h-7 w-7 items-center justify-center rounded-full border bg-background"
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="flex h-5 items-center justify-center bg-foreground/5">
-              <div className="h-1 w-14 rounded-full bg-foreground/20" />
-            </div>
-          </div>
-
-          <div className="relative z-10 hidden shrink-0 flex-col lg:flex">
-            {/* Screen */}
-            <div className="w-[600px] overflow-hidden rounded-t-xl border-2 border-b border-foreground/10 bg-background shadow-2xl ring-1 ring-black/5 dark:ring-white/5">
-              {/* Browser chrome */}
-              <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border bg-muted/60 px-3">
-                <div className="flex gap-1.5">
-                  <div className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
-                </div>
-                <div className="flex h-5 flex-1 items-center justify-center rounded-full bg-background/70 px-3">
-                  <span className="font-mono text-[9px] text-muted-foreground">
-                    biotree.app/dashboard
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex h-[280px] gap-3 p-4">
-                {/* Left: form cards */}
-                <div className="flex flex-1 flex-col gap-2.5 overflow-hidden">
-                  {/* Avatar */}
-                  <div className="rounded-lg border bg-card p-3 shadow-xs">
-                    <div className="mb-2 h-1.5 w-10 rounded bg-muted" />
-                    <div className="flex items-center gap-2.5">
-                      <div className="h-10 w-10 shrink-0 rounded-full bg-linear-to-br from-emerald-400 to-teal-600" />
-                      <div className="h-7 flex-1 rounded-md border bg-background" />
-                    </div>
-                  </div>
-                  <div className="rounded-lg border bg-card p-3 shadow-xs">
-                    <div className="mb-2 h-1.5 w-12 rounded bg-muted" />
-                    <div className="space-y-2">
-                      <div className="h-6 rounded border bg-background" />
-                      <div className="h-11 rounded border bg-background" />
-                    </div>
-                  </div>
-                  {/* Links */}
-                  <div className="flex-1 rounded-lg border bg-card p-3 shadow-xs">
-                    <div className="mb-2 h-1.5 w-9 rounded bg-muted" />
-                    <div className="space-y-2">
-                      {[0, 1, 2].map((i) => (
-                        <div
-                          key={i}
-                          className="flex h-7 items-center gap-2 rounded border bg-background px-2.5"
-                        >
-                          <div className="h-2 w-2 rounded-sm bg-muted/60" />
-                          <div className="h-1.5 w-20 rounded bg-muted/60" />
-                          <div className="ml-auto h-2 w-2 rounded bg-muted/60" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex w-32.5 shrink-0 flex-col items-center gap-2 border-l border-border pl-4">
-                  <span className="text-[7px] font-semibold uppercase tracking-widest text-muted-foreground">
-                    Preview
-                  </span>
-                  <div className="w-full overflow-hidden rounded-[1.75rem] border-2 border-foreground/10 bg-background">
-                    <div className="h-3 bg-foreground/5" />
-                    <div className="flex flex-col items-center gap-1.5 px-2.5 py-3">
-                      <div className="h-10 w-10 rounded-full bg-linear-to-br from-emerald-400 to-teal-600" />
-                      <div className="h-1.5 w-12 rounded bg-muted" />
-                      <div className="h-1 w-16 rounded bg-muted/60" />
-                      <div className="mt-2 w-full space-y-1">
-                        {[0, 1, 2].map((i) => (
-                          <div
-                            key={i}
-                            className="h-5 w-full rounded-md border bg-muted/20"
-                          />
-                        ))}
-                      </div>
-                      <div className="mt-1.5 flex gap-1">
-                        {[0, 1, 2].map((i) => (
-                          <div
-                            key={i}
-                            className="h-4 w-4 rounded-full border bg-background"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <div className="h-2.5 bg-foreground/5" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Laptop hinge */}
-            <div className="mx-auto h-0.75 w-[98%] bg-foreground/10" />
-            {/* Laptop base / palm rest */}
-            <div className="mx-auto flex h-5 w-[106%] items-center justify-center rounded-b-xl border border-t-0 border-foreground/8 bg-muted/50 shadow-md">
-              <div className="h-1 w-16 rounded-full bg-foreground/10" />
-            </div>
-          </div>
-
-          <div className="relative z-0 hidden shrink-0 -ml-8 flex-col overflow-hidden rounded-4xl border-[6px] border-foreground/10 bg-background shadow-xl ring-1 ring-black/5 dark:ring-white/5 md:flex md:w-[185px]">
-            {/* Camera dot */}
-            <div className="flex h-5 items-center justify-center bg-foreground/5">
-              <div className="h-2 w-2 rounded-full bg-foreground/20" />
-            </div>
-            {/* Profile content */}
-            <div className="flex flex-col items-center gap-2.5 px-4 py-6">
-              <div className="h-14 w-14 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 shadow-sm" />
-              <div className="text-center">
-                <p className="text-[11px] font-semibold">Alex Chen</p>
-                <p className="text-[9px] text-muted-foreground">
-                  Designer &amp; developer
-                </p>
-              </div>
-              <div className="w-full space-y-2 pt-1">
-                {["Portfolio", "GitHub", "Design Work"].map((label) => (
-                  <div
-                    key={label}
-                    className="flex h-8 items-center justify-center rounded-md border bg-background text-[9px] text-muted-foreground"
-                  >
-                    {label}
-                  </div>
-                ))}
-              </div>
-              <div className="flex gap-2 pt-1.5">
-                {[GitBranch, MessageSquare, Camera].map((Icon, i) => (
-                  <div
-                    key={i}
-                    className="flex h-7 w-7 items-center justify-center rounded-full border bg-background"
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                  </div>
-                ))}
-              </div>
-            </div>
-            {/* Home indicator */}
-            <div className="flex h-5 items-center justify-center bg-foreground/5">
-              <div className="h-1 w-16 rounded-full bg-foreground/20" />
-            </div>
-          </div>
         </div>
       </section>
 
@@ -333,7 +164,6 @@ export default async function Page() {
         </div>
       </section>
 
-      {/* ── How it works ─────────────────────────────────────────── */}
       <section className="border-t border-border/60 bg-muted/40 py-24">
         <div className="mx-auto max-w-5xl px-4">
           <p className="mb-3 text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground">
