@@ -20,7 +20,7 @@ export const useAvatarUpload = () => {
 
       const { error: uploadError } = await supabase.storage
         .from("avatars")
-        .upload(path, file, { upsert: true });
+        .upload(path, file);
 
       if (uploadError) throw new Error(uploadError.message);
 
