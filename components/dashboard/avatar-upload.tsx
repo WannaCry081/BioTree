@@ -38,6 +38,7 @@ export const AvatarUpload = () => {
             src={profile.avatar_url}
             alt={profile.name}
             fill
+            sizes="64px"
             className="object-cover"
           />
         ) : (
