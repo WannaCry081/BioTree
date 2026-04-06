@@ -54,7 +54,7 @@ export default async function PublicProfilePage({ params }: PageProps) {
         <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
       )}
 
-      <div className="relative z-10 w-full max-w-sm space-y-10 mt-6 sm:mt-16">
+      <div className="relative z-10 w-full max-w-sm space-y-10 mt-6 sm:mt-10">
         <ProfileCard profile={profile} />
 
         {buttonGroups.map(({ category, links: groupedLinks }) => (
