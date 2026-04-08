@@ -103,7 +103,6 @@ export default function Page() {
                 <FieldLabel htmlFor="password">Password</FieldLabel>
                 <PasswordInput
                   id="password"
-                  type="password"
                   aria-invalid={fieldState.invalid}
                   placeholder="Enter your password"
                   {...field}
