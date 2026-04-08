@@ -1,5 +1,6 @@
-import { PropsWithChildren, SVGProps, useId } from "react";
+import { useId } from "react";
 import { cn } from "@/lib/utils";
+import { DeviceFrameProps, DeviceScreen } from "@/components/ui/device-screen";
 
 const FRAME_WIDTH = 380;
 const FRAME_HEIGHT = 830;
@@ -8,11 +9,7 @@ const SCREEN_Y = 14;
 const SCREEN_WIDTH = 360;
 const SCREEN_HEIGHT = 800;
 
-export interface AndroidProps
-  extends SVGProps<SVGSVGElement>,
-    PropsWithChildren {
-  screenClassName?: string;
-}
+export type AndroidProps = DeviceFrameProps;
 
 export function Android({
   children,
@@ -56,21 +53,16 @@ export function Android({
         />
       </g>
 
-      {children ? (
-        <foreignObject
-          x={SCREEN_X}
-          y={SCREEN_Y}
-          width={SCREEN_WIDTH}
-          height={SCREEN_HEIGHT}
-          clipPath={`url(#${clipPathId})`}
-        >
-          <div
-            className={cn("relative size-full overflow-hidden", screenClassName)}
-          >
-            <div className="relative z-10 size-full">{children}</div>
-          </div>
-        </foreignObject>
-      ) : null}
+      <DeviceScreen
+        clipPathId={clipPathId}
+        x={SCREEN_X}
+        y={SCREEN_Y}
+        width={SCREEN_WIDTH}
+        height={SCREEN_HEIGHT}
+        screenClassName={screenClassName}
+      >
+        {children}
+      </DeviceScreen>
 
       <circle
         cx="189"
