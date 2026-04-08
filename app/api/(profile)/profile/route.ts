@@ -7,11 +7,8 @@ import type { Profile } from "@/types/domain.types";
 const updateProfileSchema = z.object({
   name: z.string().min(1).max(60).optional(),
   bio: z.string().max(160).optional(),
-  avatar_url: z.string().url().optional().or(z.literal("")),
-  background_url: z
-    .union([z.string().url(), z.literal(""), z.null()])
-    .optional()
-    .transform((value) => value || null),
+  avatar_url: z.union([z.string().url(), z.literal("")]).optional(),
+  background_url: z.union([z.string().url(), z.literal(""), z.null()]).optional(),
 });
 
 export async function GET() {
@@ -66,9 +63,16 @@ export async function PATCH(request: Request) {
     );
   }
 
+  const updateData = {
+    ...parsed.data,
+    ...("background_url" in parsed.data
+      ? { background_url: parsed.data.background_url || null }
+      : {}),
+  };
+
   const { data, error } = await supabase
     .from("profiles")
-    .update(parsed.data)
+    .update(updateData)
     .eq("id", user.id)
     .select()
     .single();
