@@ -17,7 +17,11 @@ export const BackgroundUpload = () => {
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !profile) return;
+    if (!file) return;
+    if (!profile) {
+      toast.error("Profile is still loading. Try again in a moment.");
+      return;
+    }
 
     if (file.size > 5 * 1024 * 1024) {
       toast.error("Image must be under 5MB");
@@ -27,11 +31,11 @@ export const BackgroundUpload = () => {
     try {
       const supabase = createClient();
       const ext = file.name.split(".").pop();
-      const path = `${profile.id}/bg.${ext}`;
+      const path = `${profile.id}/${crypto.randomUUID()}.${ext}`;
 
       const { error: uploadError } = await supabase.storage
         .from("avatars")
-        .upload(path, file, { upsert: true });
+        .upload(path, file);
 
       if (uploadError) throw new Error(uploadError.message);
 
@@ -99,6 +103,7 @@ export const BackgroundUpload = () => {
         type="button"
         variant="outline"
         size="sm"
+        disabled={!profile}
         onClick={() => inputRef.current?.click()}
       >
         {profile?.background_url ? "Change background" : "Upload background"}
