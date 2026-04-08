@@ -86,13 +86,6 @@ export default async function Page() {
       </section>
 
       <section className="mx-auto max-w-5xl px-4 pb-24">
-        <p className="mb-3 text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-          Everything you need
-        </p>
-        <h2 className="mb-10 text-center text-3xl font-bold tracking-tight sm:text-4xl">
-          Built for creators who value simplicity
-        </h2>
-
         <div className="grid auto-rows-[180px] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {/* Card 1 — 2×1: Custom URL */}
           <div className="group relative col-span-1 overflow-hidden rounded-2xl border bg-card p-6 transition-all hover:border-foreground/20 hover:shadow-md sm:col-span-2">
