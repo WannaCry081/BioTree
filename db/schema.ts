@@ -16,6 +16,9 @@ export const links = pgTable("links", {
     .references(() => profiles.id, { onDelete: "cascade" }),
   title: text("title").notNull(),
   url: text("url").notNull(),
+  image_url: text("image_url"),
+  category: text("category"),
+  icon: text("icon"),
   order_index: integer("order_index").notNull().default(0),
   created_at: timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
