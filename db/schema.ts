@@ -6,6 +6,7 @@ export const profiles = pgTable("profiles", {
   name: text("name").notNull(),
   bio: text("bio").notNull().default(""),
   avatar_url: text("avatar_url").notNull().default(""),
+  background_url: text("background_url"),
 });
 
 export const links = pgTable("links", {

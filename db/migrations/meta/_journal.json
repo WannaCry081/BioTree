@@ -8,6 +8,13 @@
       "when": 1775504084767,
       "tag": "0000_cheerful_thena",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1775676101497,
+      "tag": "0001_goofy_morph",
+      "breakpoints": true
     }
   ]
 }
