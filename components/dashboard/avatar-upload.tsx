@@ -14,7 +14,11 @@ export const AvatarUpload = () => {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !profile) return;
+    if (!file) return;
+    if (!profile) {
+      toast.error("Profile is still loading. Try again in a moment.");
+      return;
+    }
 
     if (file.size > 2 * 1024 * 1024) {
       toast.error("Image must be under 2MB");
@@ -59,7 +63,7 @@ export const AvatarUpload = () => {
           type="button"
           variant="outline"
           size="sm"
-          disabled={isPending}
+          disabled={isPending || !profile}
           onClick={() => inputRef.current?.click()}
         >
           {isPending ? "Uploading..." : "Change avatar"}
