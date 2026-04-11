@@ -5,7 +5,8 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
-import { GalleryVerticalEnd, LoaderCircle } from "lucide-react";
+import Image from "next/image";
+import { LoaderCircle } from "lucide-react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -67,9 +68,7 @@ export default function Page() {
               href="/"
               className="flex flex-col items-center gap-2 font-medium"
             >
-              <div className="flex size-8 items-center justify-center rounded-md">
-                <GalleryVerticalEnd className="size-6" />
-              </div>
+              <Image src="/logo.svg" width={32} height={32} alt="BioTree logo" />
               <span className="sr-only">BioTree</span>
             </Link>
             <h1 className="text-xl font-bold">Welcome to BioTree</h1>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import Image from "next/image";
 import {
   Link2,
   LayoutGrid,
@@ -8,7 +9,6 @@ import {
   Share2,
   GripVertical,
   ArrowRight,
-  TreePine,
 } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -34,7 +34,7 @@ export default async function Page() {
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
           <div className="flex items-center gap-2 font-semibold tracking-tight">
-            <TreePine className="h-4 w-4" />
+            <Image src="/logo.svg" width={20} height={20} alt="" aria-hidden />
             BioTree
           </div>
           <nav className="flex items-center gap-2">
