@@ -1,16 +1,17 @@
 "use client";
 
-import { z } from "zod";
 import Link from "next/link";
+import Image from "next/image";
+
+import { z } from "zod";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
-import Image from "next/image";
 import { LoaderCircle } from "lucide-react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-
 import { useSignIn } from "@/hooks/use-sign-in";
+
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -23,7 +24,7 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 
 const loginSchema = z.object({
-  email: z.string().email("Invalid email"),
+  email: z.email("Invalid email address"),
   password: z.string().min(1, "Password is required"),
 });
 
@@ -65,12 +66,17 @@ export default function Page() {
               href="/"
               className="flex flex-col items-center gap-2 font-medium"
             >
-              <Image src="/logo.svg" width={32} height={32} alt="BioTree logo" />
+              <Image
+                src="/logo.svg"
+                width={32}
+                height={32}
+                alt="BioTree logo"
+              />
               <span className="sr-only">BioTree</span>
             </Link>
             <h1 className="text-xl font-bold">Welcome to BioTree</h1>
             <FieldDescription>
-              Don&apos;t have an account? <Link href="/signup">Sign up</Link>
+              Don&apos;t have an account? <Link href="/register">Sign up</Link>
             </FieldDescription>
           </div>
           <Controller

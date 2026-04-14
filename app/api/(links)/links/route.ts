@@ -1,19 +1,32 @@
-import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { NextResponse } from "next/server";
+
+import { createSupabaseServer } from "@/lib/supabase/server";
+
 import type { ApiResponse } from "@/types/api.types";
 import type { Link } from "@/types/domain.types";
 
 const addLinkSchema = z.object({
   title: z.string().min(1).max(60),
   url: z.string().url(),
-  image_url: z.string().url().optional().or(z.literal("")).transform((v) => v || null),
-  category: z.string().max(40).optional().transform((v) => v || null),
-  icon: z.string().optional().transform((v) => v || null),
+  image_url: z
+    .url()
+    .optional()
+    .or(z.literal(""))
+    .transform((v) => v || null),
+  category: z
+    .string()
+    .max(40)
+    .optional()
+    .transform((v) => v || null),
+  icon: z
+    .string()
+    .optional()
+    .transform((v) => v || null),
 });
 
 export async function GET() {
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -21,7 +34,7 @@ export async function GET() {
   if (!user) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: "Unauthorized" },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -34,18 +47,23 @@ export async function GET() {
   if (error) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: error.message },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
-  return NextResponse.json<ApiResponse<Link[]>>({
-    success: true,
-    data: data ?? [],
-  });
+  return NextResponse.json<ApiResponse<Link[]>>(
+    {
+      success: true,
+      data: data ?? [],
+    },
+    {
+      status: 200,
+    },
+  );
 }
 
 export async function POST(request: Request) {
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -53,7 +71,7 @@ export async function POST(request: Request) {
   if (!user) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: "Unauthorized" },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -63,7 +81,7 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: parsed.error.issues[0].message },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -91,12 +109,12 @@ export async function POST(request: Request) {
   if (error || !data) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: error?.message ?? "Insert failed" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
   return NextResponse.json<ApiResponse<Link>>(
     { success: true, data },
-    { status: 201 }
+    { status: 201 },
   );
 }

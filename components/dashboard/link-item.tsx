@@ -1,19 +1,21 @@
 "use client";
 
 import { toast } from "sonner";
+import { GripVertical, Trash2 } from "lucide-react";
+
 import { CSS } from "@dnd-kit/utilities";
 import { useSortable } from "@dnd-kit/sortable";
-import { GripVertical, Trash2 } from "lucide-react";
 
 import { useDeleteLink } from "@/hooks/use-links";
 
+import { SocialIcon } from "@/components/social-icon";
 import { Button } from "@/components/ui/button";
 
-import { cn } from "@/lib/utils";
-
-import { SOCIAL_ICONS } from "@/constants/social-icons";
+import { getSocialIcon } from "@/constants/social-icons";
 
 import type { Link } from "@/types/domain.types";
+
+import { cn } from "@/lib/utils";
 
 interface LinkItemProps {
   link: Link;
@@ -21,8 +23,8 @@ interface LinkItemProps {
 
 export const LinkItem = ({ link }: LinkItemProps) => {
   const { mutate: deleteLink, isPending } = useDeleteLink();
-  const iconDef = link.icon ? SOCIAL_ICONS[link.icon] : null;
-  const Icon = iconDef?.icon;
+  const iconKey = link.icon;
+  const iconDef = getSocialIcon(iconKey);
   const {
     attributes,
     listeners,
@@ -63,9 +65,12 @@ export const LinkItem = ({ link }: LinkItemProps) => {
         <GripVertical className="h-4 w-4" />
       </button>
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5">
-          {Icon && (
-            <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+        <div className="flex items-center gap-1">
+          {iconDef && iconKey && (
+            <SocialIcon
+              icon={iconKey}
+              className="size-3.5 text-muted-foreground"
+            />
           )}
           <p className="truncate text-sm font-medium">{link.title}</p>
           {link.category && (

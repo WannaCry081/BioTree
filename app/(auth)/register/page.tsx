@@ -1,29 +1,30 @@
 "use client";
 
-import { z } from "zod";
 import Link from "next/link";
+import Image from "next/image";
+
+import { z } from "zod";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
-import Image from "next/image";
 import { LoaderCircle } from "lucide-react";
 
+import { useSignUp } from "@/hooks/use-sign-up";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { useSignUp } from "@/hooks/use-sign-up";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { PasswordInput } from "@/components/ui/password-input";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { PasswordInput } from "@/components/ui/password-input";
-import { Textarea } from "@/components/ui/textarea";
 
 const signupSchema = z.object({
-  email: z.string().email("Invalid email"),
+  email: z.email("Please enter a valid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
   username: z
     .string()
@@ -68,7 +69,12 @@ export default function Page() {
               href="/"
               className="flex flex-col items-center gap-2 font-medium"
             >
-              <Image src="/logo.svg" width={32} height={32} alt="BioTree logo" />
+              <Image
+                src="/logo.svg"
+                width={32}
+                height={32}
+                alt="BioTree logo"
+              />
               <span className="sr-only">BioTree</span>
             </Link>
             <h1 className="text-xl font-bold">Welcome to BioTree</h1>

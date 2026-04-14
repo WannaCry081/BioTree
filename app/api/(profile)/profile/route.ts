@@ -1,18 +1,20 @@
-import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { NextResponse } from "next/server";
+
+import { createSupabaseServer } from "@/lib/supabase/server";
+
 import type { ApiResponse } from "@/types/api.types";
 import type { Profile } from "@/types/domain.types";
 
 const updateProfileSchema = z.object({
   name: z.string().min(1).max(60).optional(),
   bio: z.string().max(160).optional(),
-  avatar_url: z.union([z.string().url(), z.literal("")]).optional(),
-  background_url: z.union([z.string().url(), z.literal(""), z.null()]).optional(),
+  avatar_url: z.union([z.url(), z.literal("")]).optional(),
+  background_url: z.union([z.url(), z.literal(""), z.null()]).optional(),
 });
 
 export async function GET() {
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -20,7 +22,7 @@ export async function GET() {
   if (!user) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: "Unauthorized" },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -33,7 +35,7 @@ export async function GET() {
   if (error || !data) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: error?.message ?? "Profile not found" },
-      { status: 404 }
+      { status: 404 },
     );
   }
 
@@ -41,7 +43,7 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -49,7 +51,7 @@ export async function PATCH(request: Request) {
   if (!user) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: "Unauthorized" },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -59,7 +61,7 @@ export async function PATCH(request: Request) {
   if (!parsed.success) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: parsed.error.issues[0].message },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -80,7 +82,7 @@ export async function PATCH(request: Request) {
   if (error || !data) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: error?.message ?? "Update failed" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 

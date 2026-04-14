@@ -3,16 +3,21 @@
 import { useRef } from "react";
 import { toast } from "sonner";
 import { ImageIcon, X } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
+
 import { updateProfile } from "@/services/profile.service";
+
 import { useProfile } from "@/hooks/use-profile";
-import { useQueryClient } from "@tanstack/react-query";
+
 import { QUERY_KEYS } from "@/constants/query-keys";
+
+import { createSupabaseClient } from "@/lib/supabase/client";
+import { getQueryClient } from "@/lib/tanstack/get-query-client";
 
 export const BackgroundUpload = () => {
   const { data: profile } = useProfile();
-  const queryClient = useQueryClient();
+  const queryClient = getQueryClient();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -29,7 +34,7 @@ export const BackgroundUpload = () => {
     }
 
     try {
-      const supabase = createClient();
+      const supabase = createSupabaseClient();
       const ext = file.name.split(".").pop();
       const path = `${profile.id}/${crypto.randomUUID()}.${ext}`;
 
@@ -108,7 +113,9 @@ export const BackgroundUpload = () => {
       >
         {profile?.background_url ? "Change background" : "Upload background"}
       </Button>
-      <p className="text-xs text-muted-foreground">Max 5MB. Displayed behind your profile.</p>
+      <p className="text-xs text-muted-foreground">
+        Max 5MB. Displayed behind your profile.
+      </p>
     </div>
   );
 };

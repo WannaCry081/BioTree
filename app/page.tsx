@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import Image from "next/image";
+import { redirect } from "next/navigation";
+
 import {
   Link2,
   LayoutGrid,
@@ -15,12 +16,12 @@ import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/dashboard/theme-toggle";
 
 import { cn } from "@/lib/utils";
-import { createClient } from "@/lib/supabase/server";
+import { createSupabaseServer } from "@/lib/supabase/server";
 
 export default async function Page() {
   const appURL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -44,7 +45,7 @@ export default async function Page() {
             >
               Sign in
             </Link>
-            <Link href="/signup" className={cn(buttonVariants())}>
+            <Link href="/register" className={cn(buttonVariants())}>
               Get started
             </Link>
             <ThemeToggle />
@@ -70,7 +71,7 @@ export default async function Page() {
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link
-            href="/signup"
+            href="/register"
             className={cn(buttonVariants({ size: "lg" }), "gap-2")}
           >
             Create your BioTree
@@ -197,7 +198,7 @@ export default async function Page() {
           Free forever. No credit card. Live in under two minutes.
         </p>
         <Link
-          href="/signup"
+          href="/register"
           className={cn(buttonVariants({ size: "lg" }), "gap-2")}
         >
           Create your BioTree
@@ -213,7 +214,7 @@ export default async function Page() {
 
           <nav className="flex items-center gap-4">
             <Link
-              href="/signup"
+              href="/register"
               className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">

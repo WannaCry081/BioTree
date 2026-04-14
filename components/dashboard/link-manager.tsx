@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "sonner";
 import {
   DndContext,
   PointerSensor,
@@ -13,17 +14,21 @@ import {
   verticalListSortingStrategy,
   arrayMove,
 } from "@dnd-kit/sortable";
-import { toast } from "sonner";
+
 import { useLinks, useReorderLinks } from "@/hooks/use-links";
+
 import { LinkItem } from "./link-item";
-import type { Link } from "@/types/domain.types";
-import { useQueryClient } from "@tanstack/react-query";
+
+import { getQueryClient } from "@/lib/tanstack/get-query-client";
+
 import { QUERY_KEYS } from "@/constants/query-keys";
+
+import type { Link } from "@/types/domain.types";
 
 export const LinkManager = () => {
   const { data: links, isLoading } = useLinks();
   const { mutate: reorderLinks } = useReorderLinks();
-  const queryClient = useQueryClient();
+  const queryClient = getQueryClient();
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),

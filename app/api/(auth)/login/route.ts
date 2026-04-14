@@ -1,10 +1,12 @@
-import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { NextResponse } from "next/server";
+
+import { createSupabaseServer } from "@/lib/supabase/server";
+
 import type { ApiResponse } from "@/types/api.types";
 
 const signInSchema = z.object({
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(1),
 });
 
@@ -15,24 +17,27 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: parsed.error.issues[0].message },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
   const { email, password } = parsed.data;
-
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
 
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: error.message },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
   return NextResponse.json<ApiResponse<{ message: string }>>(
-    { success: true, data: { message: "Signed in successfully" } }
+    {
+      success: true,
+      data: { message: "Signed in successfully" },
+    },
+    { status: 200 },
   );
 }

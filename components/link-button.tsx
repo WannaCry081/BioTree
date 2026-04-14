@@ -1,6 +1,9 @@
 import Link from "next/link";
+
+import { buttonVariants } from "@/components/ui/button";
+
 import type { Link as LinkType } from "@/types/domain.types";
-import { buttonVariants } from "./ui/button";
+
 import { cn } from "@/lib/utils";
 
 interface LinkButtonProps {

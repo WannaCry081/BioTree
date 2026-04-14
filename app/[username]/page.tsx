@@ -3,21 +3,22 @@ import { notFound } from "next/navigation";
 
 import { ProfileCard } from "@/components/profile-card";
 import { LinkButton } from "@/components/link-button";
-import { SOCIAL_ICONS } from "@/constants/social-icons";
+import { SocialIcon } from "@/components/social-icon";
 import { buttonVariants } from "@/components/ui/button";
 
+import { getSocialIcon } from "@/constants/social-icons";
 import { cn } from "@/lib/utils";
-import { createClient } from "@/lib/supabase/server";
+import { createSupabaseServer } from "@/lib/supabase/server";
 import { partitionProfileLinks } from "@/lib/profile-links";
 
 interface PageProps {
   params: Promise<{ username: string }>;
 }
 
-export default async function PublicProfilePage({ params }: PageProps) {
+export default async function Page({ params }: PageProps) {
   const { username } = await params;
 
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
 
   const { data: profile } = await supabase
     .from("profiles")
@@ -73,9 +74,10 @@ export default async function PublicProfilePage({ params }: PageProps) {
         {iconLinks.length > 0 && (
           <div className="flex flex-wrap justify-center gap-2.5 pt-2">
             {iconLinks.map((link) => {
-              const def = link.icon ? SOCIAL_ICONS[link.icon] : null;
-              if (!def) return null;
-              const Icon = def.icon;
+              const iconKey = link.icon;
+              const def = getSocialIcon(iconKey);
+              if (!def || !iconKey) return null;
+
               return (
                 <Link
                   key={link.id}
@@ -88,7 +90,10 @@ export default async function PublicProfilePage({ params }: PageProps) {
                     "rounded-full p-4",
                   )}
                 >
-                  <Icon className="size-4" />
+                  <SocialIcon
+                    icon={iconKey}
+                    className="size-4 text-foreground"
+                  />
                 </Link>
               );
             })}

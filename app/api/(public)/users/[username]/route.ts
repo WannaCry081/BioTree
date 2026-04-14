@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+
+import { createSupabaseServer } from "@/lib/supabase/server";
+
 import type { ApiResponse } from "@/types/api.types";
 import type { PublicProfileData } from "@/types/domain.types";
 
 export async function GET(
   _request: Request,
-  { params }: { params: Promise<{ username: string }> }
+  { params }: { params: Promise<{ username: string }> },
 ) {
   const { username } = await params;
 
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
@@ -20,7 +22,7 @@ export async function GET(
   if (profileError || !profile) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: "User not found" },
-      { status: 404 }
+      { status: 404 },
     );
   }
 
@@ -33,12 +35,15 @@ export async function GET(
   if (linksError) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: linksError.message },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
-  return NextResponse.json<ApiResponse<PublicProfileData>>({
-    success: true,
-    data: { profile, links: links ?? [] },
-  });
+  return NextResponse.json<ApiResponse<PublicProfileData>>(
+    {
+      success: true,
+      data: { profile, links: links ?? [] },
+    },
+    { status: 200 },
+  );
 }
