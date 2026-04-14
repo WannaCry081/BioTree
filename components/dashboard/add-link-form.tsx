@@ -1,21 +1,29 @@
 "use client";
 
-import { useForm, useWatch } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { ChevronDown } from "lucide-react";
+
+import { useAddLink } from "@/hooks/use-links";
+import { useForm, useWatch } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useAddLink } from "@/hooks/use-links";
-import { SOCIAL_ICONS, SOCIAL_ICON_KEYS } from "@/constants/social-icons";
+
+import {
+  getSocialIcon,
+  SOCIAL_ICONS,
+  SOCIAL_ICON_KEYS,
+} from "@/constants/social-icons";
+
 import { cn } from "@/lib/utils";
 
 const addLinkSchema = z.object({
   title: z.string().min(1, "Title is required").max(60),
-  url: z.string().url("Must be a valid URL"),
-  image_url: z.string().url("Must be a valid URL").optional().or(z.literal("")),
+  url: z.url("Must be a valid URL"),
+  image_url: z.url("Must be a valid URL").optional().or(z.literal("")),
   category: z.string().max(40).optional(),
   icon: z.string().optional(),
 });
@@ -141,7 +149,7 @@ export const AddLinkForm = () => {
           <p className="text-xs text-muted-foreground">
             This link will appear as a{" "}
             <span className="font-medium">
-              {SOCIAL_ICONS[selectedIcon]?.label}
+              {getSocialIcon(selectedIcon)?.label}
             </span>{" "}
             icon at the bottom of your profile.
           </p>

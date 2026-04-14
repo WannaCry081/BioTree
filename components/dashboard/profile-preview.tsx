@@ -1,10 +1,11 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { toast } from "sonner";
 import { Copy } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import { ProfileCard } from "@/components/profile-card";
+import { SocialIcon } from "@/components/social-icon";
 import { LinkButton } from "@/components/link-button";
 import { Iphone } from "@/components/ui/iphone";
 import { Android } from "@/components/ui/android";
@@ -14,7 +15,7 @@ import { Tabs, TabsList, TabsContent, TabsTrigger } from "@/components/ui/tabs";
 import { useProfile } from "@/hooks/use-profile";
 import { useLinks } from "@/hooks/use-links";
 
-import { SOCIAL_ICONS } from "@/constants/social-icons";
+import { getSocialIcon } from "@/constants/social-icons";
 
 import { partitionProfileLinks } from "@/lib/profile-links";
 
@@ -35,7 +36,6 @@ export const ProfilePreview = ({ appURL }: { appURL: string }) => {
   const contentStyle = {
     paddingTop: "calc(var(--phone-safe-top) + 2.5rem)",
   } satisfies CSSProperties;
-
   const phoneDisplay = (
     <div
       className="relative min-h-full overflow-y-auto"
@@ -96,15 +96,12 @@ export const ProfilePreview = ({ appURL }: { appURL: string }) => {
             {iconLinks.length > 0 ? (
               <div className="flex flex-wrap justify-center gap-2 pt-1">
                 {iconLinks.map((link) => {
-                  const definition = link.icon
-                    ? SOCIAL_ICONS[link.icon]
-                    : null;
+                  const iconKey = link.icon;
+                  const definition = getSocialIcon(iconKey);
 
-                  if (!definition) {
+                  if (!definition || !iconKey) {
                     return null;
                   }
-
-                  const Icon = definition.icon;
 
                   return (
                     <div
@@ -112,7 +109,10 @@ export const ProfilePreview = ({ appURL }: { appURL: string }) => {
                       className="flex size-8 items-center justify-center rounded-full border bg-background"
                       title={link.title}
                     >
-                      <Icon className="size-2.5" />
+                      <SocialIcon
+                        icon={iconKey}
+                        className="size-4 text-foreground"
+                      />
                     </div>
                   );
                 })}
