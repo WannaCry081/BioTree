@@ -14,7 +14,7 @@ interface SignInDto {
 }
 
 export async function signUp(data: SignUpDto): Promise<void> {
-  await fetchApi<{ message: string }>("/api/sign-up", {
+  await fetchApi<{ message: string }>("/api/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -22,7 +22,7 @@ export async function signUp(data: SignUpDto): Promise<void> {
 }
 
 export async function signIn(data: SignInDto): Promise<void> {
-  await fetchApi<{ message: string }>("/api/sign-in", {
+  await fetchApi<{ message: string }>("/api/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -30,5 +30,5 @@ export async function signIn(data: SignInDto): Promise<void> {
 }
 
 export async function signOut(): Promise<void> {
-  await fetchApi<{ message: string }>("/api/sign-out", { method: "POST" });
+  await fetchApi<{ message: string }>("/api/logout", { method: "POST" });
 }

@@ -1,5 +1,5 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { QUERY_KEYS } from "@/constants/query-keys";
+import { useQuery, useMutation } from "@tanstack/react-query";
+
 import {
   fetchLinks,
   addLink,
@@ -8,6 +8,10 @@ import {
 } from "@/services/links.service";
 import type { AddLinkDto, ReorderLinkDto } from "@/services/links.service";
 
+import { QUERY_KEYS } from "@/constants/query-keys";
+
+import { getQueryClient } from "@/lib/tanstack/get-query-client";
+
 export const useLinks = () =>
   useQuery({
     queryKey: QUERY_KEYS.links,
@@ -15,7 +19,7 @@ export const useLinks = () =>
   });
 
 export const useAddLink = () => {
-  const queryClient = useQueryClient();
+  const queryClient = getQueryClient();
   return useMutation({
     mutationFn: (data: AddLinkDto) => addLink(data),
     onSuccess: () => {
@@ -25,7 +29,7 @@ export const useAddLink = () => {
 };
 
 export const useDeleteLink = () => {
-  const queryClient = useQueryClient();
+  const queryClient = getQueryClient();
   return useMutation({
     mutationFn: (id: string) => deleteLink(id),
     onSuccess: () => {
@@ -35,7 +39,7 @@ export const useDeleteLink = () => {
 };
 
 export const useReorderLinks = () => {
-  const queryClient = useQueryClient();
+  const queryClient = getQueryClient();
   return useMutation({
     mutationFn: (links: ReorderLinkDto[]) => reorderLinks(links),
     onSuccess: () => {

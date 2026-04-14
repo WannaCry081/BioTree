@@ -7,7 +7,7 @@ import { SOCIAL_ICONS } from "@/constants/social-icons";
 import { buttonVariants } from "@/components/ui/button";
 
 import { cn } from "@/lib/utils";
-import { createClient } from "@/lib/supabase/server";
+import { createSupabaseServer } from "@/lib/supabase/server";
 import { partitionProfileLinks } from "@/lib/profile-links";
 
 interface PageProps {
@@ -17,7 +17,7 @@ interface PageProps {
 export default async function PublicProfilePage({ params }: PageProps) {
   const { username } = await params;
 
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
 
   const { data: profile } = await supabase
     .from("profiles")

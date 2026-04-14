@@ -1,6 +1,8 @@
-import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { NextResponse } from "next/server";
+
+import { createSupabaseServer } from "@/lib/supabase/server";
+
 import type { ApiResponse } from "@/types/api.types";
 
 const reorderSchema = z.object({
@@ -8,12 +10,12 @@ const reorderSchema = z.object({
     z.object({
       id: z.string().uuid(),
       order_index: z.number().int().min(0),
-    })
+    }),
   ),
 });
 
 export async function PATCH(request: Request) {
-  const supabase = await createClient();
+  const supabase = await createSupabaseServer();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -21,7 +23,7 @@ export async function PATCH(request: Request) {
   if (!user) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: "Unauthorized" },
-      { status: 401 }
+      { status: 401 },
     );
   }
 
@@ -31,7 +33,7 @@ export async function PATCH(request: Request) {
   if (!parsed.success) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: parsed.error.issues[0].message },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -41,7 +43,7 @@ export async function PATCH(request: Request) {
       .from("links")
       .update({ order_index })
       .eq("id", id)
-      .eq("user_id", user.id)
+      .eq("user_id", user.id),
   );
 
   const results = await Promise.all(updates);
@@ -50,11 +52,17 @@ export async function PATCH(request: Request) {
   if (failed?.error) {
     return NextResponse.json<ApiResponse<never>>(
       { success: false, error: failed.error.message },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
   return NextResponse.json<ApiResponse<{ message: string }>>(
-    { success: true, data: { message: "Links reordered" } }
+    {
+      success: true,
+      data: { message: "Links reordered" },
+    },
+    {
+      status: 200,
+    },
   );
 }

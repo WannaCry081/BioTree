@@ -1,20 +1,18 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createClient } from "@/lib/supabase/client";
+import { useMutation } from "@tanstack/react-query";
+
 import { updateProfile } from "@/services/profile.service";
+
 import { QUERY_KEYS } from "@/constants/query-keys";
 
+import { createSupabaseClient } from "@/lib/supabase/client";
+import { getQueryClient } from "@/lib/tanstack/get-query-client";
+
 export const useAvatarUpload = () => {
-  const queryClient = useQueryClient();
+  const queryClient = getQueryClient();
 
   return useMutation({
-    mutationFn: async ({
-      file,
-      userId,
-    }: {
-      file: File;
-      userId: string;
-    }) => {
-      const supabase = createClient();
+    mutationFn: async ({ file, userId }: { file: File; userId: string }) => {
+      const supabase = createSupabaseClient();
       const ext = file.name.split(".").pop();
       const path = `${userId}/${crypto.randomUUID()}.${ext}`;
 
