@@ -1,17 +1,20 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { ThemeToggle } from "@/components/dashboard/theme-toggle";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { ProfileForm } from "@/components/dashboard/profile-form";
 import { AvatarUpload } from "@/components/dashboard/avatar-upload";
 import { LinkManager } from "@/components/dashboard/link-manager";
 import { AddLinkForm } from "@/components/dashboard/add-link-form";
 import { ProfilePreview } from "@/components/dashboard/profile-preview";
 import { BackgroundUpload } from "@/components/dashboard/background-upload";
-import { ThemeToggle } from "@/components/dashboard/theme-toggle";
+
 import { useSignOut } from "@/hooks/use-sign-out";
 import { useProfile } from "@/hooks/use-profile";
 
@@ -95,7 +98,6 @@ export default function Page() {
           </Card>
         </div>
 
-        {/* Live preview */}
         <div className="lg:sticky lg:top-8 lg:w-72 lg:shrink-0">
           <ProfilePreview appURL={appURL} />
         </div>

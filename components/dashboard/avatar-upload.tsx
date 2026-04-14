@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
+import { useRef } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+
 import { useProfile } from "@/hooks/use-profile";
 import { useAvatarUpload } from "@/hooks/use-avatar-upload";
+
+import { Button } from "@/components/ui/button";
 
 export const AvatarUpload = () => {
   const { data: profile } = useProfile();
@@ -30,7 +32,7 @@ export const AvatarUpload = () => {
       {
         onSuccess: () => toast.success("Avatar updated"),
         onError: (err) => toast.error(err.message),
-      }
+      },
     );
   };
 
